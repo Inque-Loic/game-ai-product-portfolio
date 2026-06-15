@@ -1,0 +1,167 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>广告 Prompt 评测 Demo</title>
+    <link rel="stylesheet" href="./styles.css?v=20260616-tagfix" />
+    <link rel="stylesheet" href="./demo.css?v=20260616-tagfix" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Interactive Prototype</p>
+        <h1>广告文案 Prompt 评测 Demo</h1>
+      </div>
+      <nav aria-label="页面导航">
+        <a href="./index.html">作品集首页</a>
+        <a href="#scores">评分</a>
+        <a href="#samples">样本</a>
+        <a href="#v6">V6 Prompt</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero compact">
+        <div class="hero-copy">
+          <p class="tag">Prompt 评测 / 广告投放场景</p>
+          <h2>用 Rubric 比较 V1-V5 Prompt，并沉淀最终 V6 模板。</h2>
+          <p>看板展示 Prompt 版本均分、风险备注和代表文案，模拟增长/投放团队评审 AI 文案的流程。</p>
+          <div class="hero-actions">
+            <button id="loadScoreData" class="primary">加载评分数据</button>
+            <button id="jumpSamples">查看样本评分</button>
+            <a class="button-link" href="./index.html#prompt">返回作品集项目说明</a>
+          </div>
+        </div>
+        <div class="metrics-strip" id="adMetrics"></div>
+      </section>
+
+      <section class="section" id="generator">
+        <div class="section-heading">
+          <p class="eyebrow">Input / Output</p>
+          <h2>输入广告 Brief，生成 V6 文案</h2>
+          <p>这里模拟最终 V6 Prompt 的产品化入口：输入投放需求，输出可评测文案和风险提示。</p>
+        </div>
+        <div class="generator-grid">
+          <article class="panel">
+            <h3>输入 Brief</h3>
+            <div class="form-grid">
+              <label>Prompt 版本
+                <select id="promptVersionInput">
+                  <option value="V6">V6 最终模板</option>
+                  <option value="V1">V1 基础生成</option>
+                  <option value="V2">V2 结构化输入</option>
+                  <option value="V3">V3 用户分层</option>
+                  <option value="V4">V4 平台适配</option>
+                  <option value="V5">V5 风险控制</option>
+                </select>
+              </label>
+              <label>生成温度
+                <select id="temperatureInput">
+                  <option value="balanced">平衡</option>
+                  <option value="stable">稳定</option>
+                  <option value="creative">发散</option>
+                </select>
+              </label>
+              <label>模型模式
+                <select id="providerInput">
+                  <option value="rule">规则模拟</option>
+                  <option value="ollama">Ollama 本地大模型</option>
+                </select>
+              </label>
+              <label>Ollama 模型名<input id="ollamaModelInput" value="qwen2.5:7b" /></label>
+              <label>游戏类型<input id="gameType" value="二次元剧情向开放世界 RPG" /></label>
+              <label>目标用户<input id="targetUser" value="喜欢角色剧情和美术表现的二次元用户" /></label>
+              <label>核心卖点<input id="sellingPoint" value="角色陪伴感、电影化剧情演出、开放世界探索" /></label>
+              <label>投放平台
+                <select id="platformInput">
+                  <option>B站</option>
+                  <option>小红书</option>
+                  <option>抖音</option>
+                  <option>TapTap</option>
+                </select>
+              </label>
+              <label>文案风格<input id="toneInput" value="真诚种草，有角色厨语境，不过度夸张" /></label>
+              <label>限制条件<input id="constraintsInput" value="不承诺抽卡结果，不使用必出、白送、吊打等表达" /></label>
+            </div>
+            <div class="hero-actions">
+              <button id="generateCopy" class="primary">生成文案</button>
+              <button id="loadBriefA">加载剧情向 Brief</button>
+              <button id="loadBriefB">加载动作向 Brief</button>
+            </div>
+          </article>
+          <article class="panel output-panel">
+            <h3>输出结果</h3>
+            <div id="generatedOutput" class="generated-output">
+              <p class="note">点击“生成 V6 文案”后，这里会输出标题、正文、CTA、风险等级和示范评分。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="scores">
+        <div class="section-heading">
+          <p class="eyebrow">Scores</p>
+          <h2>Prompt 版本对比</h2>
+          <p>总分按目标用户匹配、卖点表达、平台适配、转化潜力、品牌安全、文案新鲜度加权得到。</p>
+        </div>
+        <div class="two-column">
+          <article class="panel">
+            <h3>平均分</h3>
+            <div class="chart-list" id="scoreChart"></div>
+          </article>
+          <article class="panel">
+            <h3>结论</h3>
+            <ul>
+              <li>V4 平台适配均分最高，适合作为主生成方向。</li>
+              <li>V3 用户分层更适合探索多素材角度。</li>
+              <li>V5 风险控制更稳，但文案偏保守。</li>
+              <li>V1 仅作为 baseline，不建议直接进入投放生成链路。</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="samples">
+        <div class="section-heading">
+          <p class="eyebrow">Samples</p>
+          <h2>代表样本与风险备注</h2>
+          <p>评分为作品制作阶段的人工示范评分，正式投递前可邀请真实投放视角复核。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Brief</th>
+                <th>Prompt</th>
+                <th>平台</th>
+                <th>人群</th>
+                <th>总分</th>
+                <th>风险备注</th>
+              </tr>
+            </thead>
+            <tbody id="scoreRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="v6">
+        <div class="section-heading">
+          <p class="eyebrow">V6 Prompt</p>
+          <h2>最终模板方向</h2>
+          <p>完整模板见 `projects/ad-copy-prompt-eval/v6-prompt.md`。</p>
+        </div>
+        <article class="panel wide">
+          <h3>设计原则</h3>
+          <ul>
+            <li>输入结构化：游戏类型、目标用户、卖点、平台、风格和限制条件。</li>
+            <li>输出可评测：标题、正文、CTA、卖点、平台策略、风险等级、自评分理由。</li>
+            <li>内置安全自检：避免夸大概率、福利、玩法和擦边表达。</li>
+            <li>支持用户分层：泛用户、核心玩家、二次元用户分别生成。</li>
+          </ul>
+        </article>
+      </section>
+    </main>
+    <script src="./ad-eval-demo.js"></script>
+  </body>
+</html>

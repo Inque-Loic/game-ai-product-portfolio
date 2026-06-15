@@ -1,0 +1,57 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI 产品实测计划</title>
+    <link rel="stylesheet" href="./styles.css?v=20260616-tagfix" />
+    <link rel="stylesheet" href="./detail.css?v=20260616-tagfix" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div><p class="eyebrow">Hands-on Test</p><h1>AI 产品实测计划</h1></div>
+      <nav><a href="./index.html#analysis">返回作品集</a><a href="./ai-analysis.html">分析总览</a></nav>
+    </header>
+    <main>
+      <section class="hero compact-detail">
+        <div>
+          <p class="tag">统一任务 / 可截图证据</p>
+          <h2>用同一组游戏业务任务测试 Dify、Coze、Character.AI 和 Kimi。</h2>
+          <p>目标是把主观产品分析升级成有输入、有输出、有截图、有评分的作品证据。</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="detail-grid">
+          <article class="panel"><h3>任务 A：玩家反馈聚合</h3><p>输入 20 条玩家评论，观察分类、情绪、问题聚合和建议动作质量。</p></article>
+          <article class="panel"><h3>任务 B：广告文案生成</h3><p>输入游戏 brief，生成平台化文案，并检查风险提示。</p></article>
+          <article class="panel"><h3>任务 C：角色语气一致性</h3><p>输入角色设定卡和多轮回复，评估是否 OOC。</p></article>
+          <article class="panel"><h3>任务 D：长文本摘要</h3><p>输入版本公告或活动规则，输出 FAQ、摘要和追问回答。</p></article>
+        </div>
+      </section>
+      <section class="section">
+        <div class="section-heading"><p class="eyebrow">Screenshot Checklist</p><h2>截图清单</h2></div>
+        <div class="status-list">
+          <div><strong>Dify</strong><span>工作流配置、节点输入输出、运行日志、反馈聚合结果。</span></div>
+          <div><strong>Coze</strong><span>Bot 配置、知识库/技能设置、FAQ 问答结果、失败样例。</span></div>
+          <div><strong>Character.AI</strong><span>角色设定、多轮对话、语气一致性测试、OOC 样例。</span></div>
+          <div><strong>Kimi</strong><span>长文本输入、摘要结果、引用原文追问、文件处理能力。</span></div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="section-heading"><p class="eyebrow">Record Fields</p><h2>记录字段</h2></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>字段</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td>任务</td><td>玩家反馈聚合 / 广告文案生成 / 角色语气一致性 / 长文本摘要</td></tr>
+              <tr><td>输入</td><td>使用的 brief、评论、角色设定或公告文本。</td></tr>
+              <tr><td>输出质量</td><td>1-5 分，记录准确性、稳定性和可执行性。</td></tr>
+              <tr><td>失败点</td><td>幻觉、漏召回、风格不稳、内容安全问题。</td></tr>
+              <tr><td>游戏业务启发</td><td>能迁移到米哈游业务的产品机会。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

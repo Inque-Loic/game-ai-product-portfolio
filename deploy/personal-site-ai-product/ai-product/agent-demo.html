@@ -1,0 +1,114 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>玩家反馈分析 Agent Demo</title>
+    <link rel="stylesheet" href="./styles.css?v=20260616-tagfix" />
+    <link rel="stylesheet" href="./demo.css?v=20260616-tagfix" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Interactive Prototype</p>
+        <h1>玩家反馈分析 Agent Demo</h1>
+      </div>
+      <nav aria-label="页面导航">
+        <a href="./index.html">作品集首页</a>
+        <a href="#dashboard">看板</a>
+        <a href="#records">反馈明细</a>
+        <a href="#weekly">周报样例</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero compact">
+        <div class="hero-copy">
+          <p class="tag">示范数据，可由真实模型输出替换</p>
+          <h2>把 46 条玩家反馈转成分类、情绪、优先级和运营建议。</h2>
+          <p>这个页面模拟产品/运营侧使用的内部看板：先看分布，再看高优问题，最后进入逐条反馈和周报。</p>
+          <div class="hero-actions">
+            <button id="loadDemoData" class="primary">加载示范数据</button>
+            <button id="jumpRecords">查看反馈明细</button>
+            <a class="button-link" href="./agent-workbench-guide.html">查看完整工作台说明</a>
+          </div>
+        </div>
+        <div class="metrics-strip" id="agentMetrics"></div>
+      </section>
+
+      <section class="section" id="dashboard">
+        <div class="section-heading">
+          <p class="eyebrow">Dashboard</p>
+          <h2>问题分布与风险聚焦</h2>
+          <p>筛选分类或情绪后，表格和统计会同步更新。</p>
+        </div>
+        <div class="controls">
+          <label>
+            分类
+            <select id="categoryFilter"></select>
+          </label>
+          <label>
+            情绪
+            <select id="sentimentFilter"></select>
+          </label>
+          <label>
+            优先级
+            <select id="urgencyFilter"></select>
+          </label>
+        </div>
+        <div class="two-column">
+          <article class="panel">
+            <h3>分类分布</h3>
+            <div class="chart-list" id="categoryChart"></div>
+          </article>
+          <article class="panel">
+            <h3>高优先级问题</h3>
+            <div class="risk-list" id="riskList"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="records">
+        <div class="section-heading">
+          <p class="eyebrow">Records</p>
+          <h2>反馈明细</h2>
+          <p>每条反馈包含证据短语和建议动作，便于产品、运营、数据团队同步。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>分类</th>
+                <th>情绪</th>
+                <th>优先级</th>
+                <th>关键问题</th>
+                <th>建议动作</th>
+              </tr>
+            </thead>
+            <tbody id="recordsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="weekly">
+        <div class="section-heading">
+          <p class="eyebrow">Weekly Report</p>
+          <h2>运营周报输出结构</h2>
+          <p>完整报告见 `projects/player-feedback-agent/weekly-report-sample.md`。</p>
+        </div>
+        <article class="panel wide">
+          <h3>本周建议动作</h3>
+          <ul>
+            <li>优先排查性能和掉帧反馈，按机型、场景、版本号补充日志。</li>
+            <li>活动任务反馈集中在耗时和追赶压力，建议评估日任务负担和补偿机制。</li>
+            <li>抽卡与付费反馈需要区分规则理解问题和真实付费挫败，避免用单条评论放大判断。</li>
+            <li>新手体验建议补充首周培养路线和资源消耗说明。</li>
+          </ul>
+          <p class="note">以上为作品阶段示范输出，真实投递前建议用模型运行截图替换。</p>
+        </article>
+      </section>
+    </main>
+    <script src="./agent-demo.js"></script>
+  </body>
+</html>

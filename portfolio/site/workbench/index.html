@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>玩家反馈分析 Agent 工作台</title>
+    <link rel="stylesheet" href="./styles.css?v=20260616-public-workbench" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div>
+        <p class="eyebrow">AI Agent Product</p>
+        <h1>玩家反馈分析 Agent</h1>
+        <p>面向游戏产品、运营、数据团队的公网可运行原型。</p>
+      </div>
+      <nav>
+        <a href="../index.html">作品集首页</a>
+        <a href="#run">运行 Agent</a>
+        <a href="#dashboard">洞察看板</a>
+        <a href="#records">分析结果</a>
+        <a href="#report">周报</a>
+      </nav>
+      <div class="notice">
+        <strong>当前模式</strong>
+        <span>规则 Agent + Netlify Functions。无需 API Key，部署后可直接上传 CSV、分析和导出。</span>
+      </div>
+    </aside>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="tag">Agent Chain</p>
+          <h2>导入玩家反馈，自动输出分类、情绪、优先级、证据和运营建议。</h2>
+          <p>执行链路：数据接入 -> 反馈分类 -> 情绪/紧急度判断 -> 高频问题聚合 -> 周报生成 -> CSV 导出。</p>
+          <div class="hero-actions">
+            <button id="quickRun" class="primary large">一键加载并分析</button>
+            <button id="goRun" class="large">上传 CSV / 手动运行</button>
+            <button id="goReport" class="large">查看周报</button>
+          </div>
+        </div>
+        <div class="kpi-grid" id="kpis"></div>
+      </section>
+
+      <section class="panel" id="run">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Run</p>
+            <h3>运行 Agent</h3>
+          </div>
+          <div class="actions">
+            <button id="loadSample">加载样例数据</button>
+            <label class="file-button">
+              上传 CSV
+              <input id="csvInput" type="file" accept=".csv" />
+            </label>
+            <button id="runAgent" class="primary">开始分析</button>
+            <button id="exportCsv">导出结果</button>
+          </div>
+        </div>
+        <div class="input-summary" id="inputSummary">
+          <div><strong>0</strong><span>待分析反馈</span></div>
+          <div><strong>-</strong><span>来源渠道</span></div>
+          <div><strong>-</strong><span>上下文类型</span></div>
+        </div>
+        <div class="table-wrap preview-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>feedback_id</th>
+                <th>source</th>
+                <th>text</th>
+                <th>context</th>
+              </tr>
+            </thead>
+            <tbody id="inputPreviewRows">
+              <tr><td colspan="4">加载样例或上传 CSV 后，这里会显示结构化输入预览。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="raw-preview">
+          <summary>查看原始 CSV 预览</summary>
+          <textarea id="inputPreview" spellcheck="false" readonly placeholder="加载样例或上传 CSV 后，这里会显示原始 CSV 预览。"></textarea>
+        </details>
+      </section>
+
+      <section class="grid" id="dashboard">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Distribution</p>
+              <h3>分类分布</h3>
+            </div>
+          </div>
+          <div class="bar-list" id="categoryBars"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Risk</p>
+              <h3>高优问题</h3>
+            </div>
+          </div>
+          <div class="issue-list" id="topIssues"></div>
+        </article>
+      </section>
+
+      <section class="panel" id="records">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Records</p>
+            <h3>逐条分析结果</h3>
+          </div>
+          <select id="categoryFilter">
+            <option value="全部">全部分类</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>来源</th>
+                <th>分类</th>
+                <th>情绪</th>
+                <th>紧急度</th>
+                <th>关键问题</th>
+                <th>建议动作</th>
+              </tr>
+            </thead>
+            <tbody id="resultRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="report">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Weekly Report</p>
+            <h3>AI 周报</h3>
+          </div>
+          <button id="copyReport">复制周报</button>
+        </div>
+        <pre id="weeklyReport">运行 Agent 后生成周报。</pre>
+      </section>
+    </main>
+    <script src="./app.js?v=20260616-public-workbench"></script>
+  </body>
+</html>

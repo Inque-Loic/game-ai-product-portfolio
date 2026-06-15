@@ -1,0 +1,2 @@
+test_date,product,product_version_or_model,task,input_material,prompt,output_summary,output_quality_score_1_to_5,failure_points,transferable_capability,game_business_inspiration,screenshot_file,needs_online_confirmation,follow_up_action
+待填写,待填写,"待实测确认：页面显示的模型、版本、能力或会员限制","玩家反馈聚合 / 广告文案生成 / 角色语气一致性 / 长文本摘要或工作流搭建","素材 A/B/C/D 或补充说明",粘贴实际输入 Prompt,概括输出是否完成任务及关键结论,待评分,"幻觉 / 遗漏 / 格式不稳定 / OOC / 风险未识别 / 引用不准确 / 其他","工作流 / Bot / 人设 / 长文本 / Prompt 模板 / 风险审核 / 可追溯评测",说明该结果如何迁移到游戏运营、增长、社区或角色互动业务,截图文件名或相对路径,"待实测确认：最新功能、模型能力、插件、上下文长度、发布渠道、付费限制等",重试 Prompt / 补充知识库 / 人工复核 / 加入作品集 / 暂不采用

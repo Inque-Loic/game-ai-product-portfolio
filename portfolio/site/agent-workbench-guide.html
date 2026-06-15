@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agent 工作台运行说明</title>
+    <link rel="stylesheet" href="./styles.css?v=20260616-tagfix" />
+    <link rel="stylesheet" href="./detail.css?v=20260616-tagfix" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Agent Workbench</p>
+        <h1>玩家反馈分析 Agent 工作台</h1>
+      </div>
+      <nav aria-label="页面导航">
+        <a href="./index.html">作品集首页</a>
+        <a href="./workbench/">完整工作台</a>
+        <a href="./agent-demo.html">静态看板</a>
+      </nav>
+    </header>
+
+    <main class="detail-page">
+      <section class="detail-hero">
+        <p class="tag">公网部署后可直接使用完整工作台</p>
+        <h2>完整工作台支持 CSV 上传、规则 Agent 分析、周报生成和结果导出。</h2>
+        <p>
+          当前版本已改为 Netlify Functions，同域 API 路径为 /api/sample、/api/analyze、/api/analyze-csv 和 /api/export-csv。
+        </p>
+      </section>
+
+      <section class="detail-section">
+        <h2>公网运行方式</h2>
+        <div class="panel wide">
+          <ol>
+            <li>将仓库部署到 Netlify，发布目录使用：<code>portfolio/site</code></li>
+            <li>Netlify Functions 目录使用：<code>netlify/functions</code></li>
+            <li>浏览器访问：<code>/workbench/</code></li>
+            <li>点击“一键加载并分析”或上传 CSV，即可得到分类分布、高优问题、逐条建议和周报。</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h2>面试官在公网能看到什么</h2>
+        <div class="two-column">
+          <article class="panel">
+            <h3>无需后端</h3>
+            <p>作品首页、完整 Agent 工作台、Agent 静态看板、Prompt 评测看板、AI 产品分析 Case Study 和机会优先级页面都可以直接访问。</p>
+          </article>
+          <article class="panel">
+            <h3>需要本地后端</h3>
+            <p>Ollama 本地大模型仍需要访问本机模型服务；玩家反馈分析工作台已迁移到 Netlify Functions，可公网使用。</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
